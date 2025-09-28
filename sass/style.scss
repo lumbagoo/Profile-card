@@ -1,0 +1,110 @@
+@use "colors" as *;
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	font-size: 62.5%;
+}
+img {
+	max-width: 100%;
+	display: block;
+}
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-family: "Kumbh Sans", sans-serif;
+	height: 100vh;
+    background-color: $navy;
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		width: 600px;
+		height: 600px;
+		background-repeat: no-repeat;
+		background-size: contain;
+		z-index: -1;
+	}
+
+	&::before {
+		top: -300px;
+		left: -200px;
+		background-image: url("../images/bg-pattern-top.svg");
+	}
+
+	&::after {
+		bottom: -300px;
+		right: -200px;
+		background-image: url("../images/bg-pattern-bottom.svg");
+	}
+}
+.wrapper {
+	width: 80%;
+	max-width: 350px;
+	margin: 0 auto;
+}
+
+.profile-card {
+	border: 1px solid $gray-100;
+	border-radius: 15px;
+	background-color: white;
+	.card-header {
+		position: relative;
+		height: 150px;
+		border-top-left-radius: 15px;
+		border-top-right-radius: 15px;
+		background: url(../images/bg-pattern-card.svg) no-repeat center/cover;
+		.avatar {
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			border: 5px solid white;
+			border-radius: 50%;
+		}
+	}
+
+	.card-body {
+		margin-top: 7em;
+		text-align: center;
+
+		.age {
+			margin-left: 0.3em;
+			color: $gray-500;
+			font-size: 2rem;
+			font-weight: 300;
+		}
+		.location {
+			color: $gray-500;
+			font-size: 1.4rem;
+			margin-top: 0.5em;
+		}
+
+		.stats {
+			display: flex;
+			justify-content: space-around;
+			padding: 2em 0;
+			margin-top: 2em;
+			border-top: 1px solid $gray-100;
+			.number {
+				font-weight: 700;
+				font-size: 1.8rem;
+			}
+			.label {
+				font-size: 1.2rem;
+				font-weight: 300;
+				color: $gray-500;
+				margin-top: 0.3em;
+			}
+			.stat {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+			}
+		}
+	}
+}
